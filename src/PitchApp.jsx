@@ -103,18 +103,18 @@ const PASSOS_CHAT = [
    cronômetro. Somados dão os 5 minutos do pitch. */
 const SLIDES = [
   { id: "capa", tempo: 12, palco: { layout: "capa", giro: true, cam: CAM.capa } },
-  { id: "empresa", tempo: 23, palco: { layout: "oculto" } },
-  { id: "problema", tempo: 34, palco: { layout: "oculto" } },
-  { id: "porque", tempo: 19, palco: { layout: "oculto" } },
+  { id: "empresa", tempo: 25, palco: { layout: "oculto" } },
+  { id: "problema", tempo: 36, palco: { layout: "oculto" } },
+  { id: "porque", tempo: 20, palco: { layout: "oculto" } },
   {
     id: "persona",
-    tempo: 27,
+    tempo: 28,
     palco: { layout: "direita", filtro: "Calçados", box: 43, cam: camDeCima(43), telhado: false, atraso: 0.6 },
   },
-  { id: "solucao", tempo: 23, palco: { layout: "direita", giro: true, giroVel: 0.7, cam: CAM.lado } },
+  { id: "solucao", tempo: 24, palco: { layout: "direita", giro: true, giroVel: 0.7, cam: CAM.lado } },
   {
     id: "chat",
-    tempo: 25,
+    tempo: 26,
     passos: PASSOS_CHAT.length,
     palco: (p) =>
       [
@@ -127,11 +127,10 @@ const SLIDES = [
   },
   { id: "pontos", tempo: 21, palco: { layout: "oculto" } },
   { id: "totem", tempo: 14, palco: { layout: "planta", modo: "2d" } },
-  { id: "diferencial", tempo: 26, palco: { layout: "oculto" } },
-  { id: "modelo", tempo: 18, palco: { layout: "direita", giro: true, giroVel: 0.4, cam: CAM.capa } },
-  { id: "financeiro", tempo: 32, palco: { layout: "oculto" } },
+  { id: "diferencial", tempo: 28, palco: { layout: "oculto" } },
+  { id: "financeiro", tempo: 39, palco: { layout: "oculto" } },
   { id: "proximos", tempo: 13, palco: { layout: "oculto" } },
-  { id: "fim", tempo: 13, palco: { layout: "cheio", giro: true, giroVel: 0.35, cam: CAM.capa } },
+  { id: "fim", tempo: 14, palco: { layout: "cheio", giro: true, giroVel: 0.35, cam: CAM.capa } },
 ];
 
 const QUADROS = SLIDES.flatMap((s, i) =>
@@ -176,10 +175,9 @@ const ROTEIRO = {
   pontos: "Isso fecha um ciclo: o que a pessoa gasta no Centro volta pro Centro. A oferta chega, ela escolhe o box, a compra vira ponto e o ponto volta como desconto. Acima de um valor mínimo ainda entra na Compra Premiada, um sorteio mensal com prêmio comprado nos próprios boxes.",
   totem: "Pra quem já está no Centro, tem o totem na entrada. A planta interativa acende os boxes do segmento que a pessoa procura: modas, calçados, beleza, alimentação. Ela já roda no navegador hoje.",
   diferencial: "E a concorrência? Instagram, WhatsApp Business e o perfil do Google servem uma loja de cada vez, e mais pra divulgar do que pra vender. Shopee e Mercado Livre vendem, mas tiram o cliente do Centro. O SIMOVE é o único que junta os 60 boxes e fecha o ciclo: oferta, busca, Pix e ponto. E o lojista não larga nada: continua no Instagram.",
-  modelo: "O modelo é B2B. Quem paga é o centro: 4 mil reais por mês, uns 133 reais por box ativo. Lojista e cliente usam. Como o contrato é por centro, um lojista que desiste não derruba a receita, e o reajuste anual repassa o dólar.",
-  financeiro: "Pra colocar no ar são 9.050 reais, uma vez só: protótipo e MVP com as lojas de aplicativo. Por mês, o fixo é 4.150, quase tudo marketing, e o que cresce com os clientes é a IA e as horas de dev. Com um centro só a gente fecha no vermelho, 1.800 reais por mês. Com o segundo a operação já se paga, e com cinco o resultado passa de 10 mil por mês. Valores antes do Simples Nacional.",
+  financeiro: "Cobramos do centro 4 mil reais por mês, uns 133 por box. Pra colocar no ar são 9.050 reais, uma vez só: protótipo e MVP com as lojas de aplicativo. Por mês, o fixo é 4.150, quase tudo marketing, e o que cresce com os clientes é a IA e as horas de dev. Com um centro só a gente fecha no vermelho, 1.800 reais por mês. Com o segundo a operação já se paga, e com cinco o resultado passa de 10 mil por mês. Valores antes do Simples Nacional.",
   proximos: "E boa parte disso já está no ar: landing, vitrine das 60 lojas, totem e consulta de pontos. Falta ligar o WhatsApp Business oficial, instalar o totem e regulamentar o sorteio.",
-  fim: "Resumindo: os 60 boxes no WhatsApp que a cidade já usa, um contrato por centro e a meta de dois centros pra pagar a operação. Obrigado, e o protótipo está em simove.gabrielrichard.dev.",
+  fim: "Resumindo: os 60 boxes no WhatsApp que a cidade já usa, R$ 4 mil por centro e a meta de dois centros pra pagar a operação. Obrigado, e o protótipo está em simove.gabrielrichard.dev.",
 };
 
 const palcoDe = ({ slide, passo }) => {
@@ -1023,7 +1021,7 @@ function Proximos() {
   useEntrada(ref);
   return (
     <section ref={ref} className="slide slide-largo">
-      <Eyebrow n="11">Próximos passos</Eyebrow>
+      <Eyebrow n="10">Próximos passos</Eyebrow>
       <h2 className="pitch-h2 anim max-w-4xl">
         O protótipo está no ar. <span className="text-primary">Falta ligar na tomada.</span>
       </h2>
@@ -1264,48 +1262,6 @@ function Diferencial() {
   );
 }
 
-/* ───────────────────────────── 9. modelo ───────────────────────────── */
-const PAPEIS = [
-  ["Quem paga", "A gestão do centro comercial, num contrato mensal. Receita recorrente, B2B."],
-  ["Quem usa", "Lojistas publicam ofertas e respondem; clientes recebem tudo no WhatsApp sem pagar nada."],
-  ["Por que por centro", "Um lojista que desiste não derruba a conta, e o reajuste anual repassa o dólar."],
-];
-
-function Modelo() {
-  const ref = useRef(null);
-  useEntrada(ref);
-  return (
-    <section ref={ref} className="slide slide-esquerda">
-      <div className="slide-texto">
-        <Eyebrow n="09">Modelo de negócio</Eyebrow>
-        <h2 className="pitch-h2 anim">
-          Um contrato por centro, <span className="text-primary">não por box.</span>
-        </h2>
-        <div className="preco anim mt-8">
-          <p className="preco-valor">
-            <Numero valor={4000} prefixo="R$ " atraso={0.5} />
-            <span className="preco-sufixo"> por centro / mês</span>
-          </p>
-          <p className="mt-1 text-muted-foreground">
-            ≈ <b className="text-foreground">R$ 133 por box</b> num centro de 30 boxes ativos
-          </p>
-        </div>
-        <div className="mt-6 space-y-3">
-          {PAPEIS.map(([t, d]) => (
-            <div key={t} className="pilar anim-x">
-              <div className="min-w-0">
-                <p className="text-lg font-extrabold leading-tight">{t}</p>
-                <p className="text-muted-foreground">{d}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-      <p className="palco-legenda anim">Um contrato cobre o galpão inteiro</p>
-    </section>
-  );
-}
-
 /* ───────────────────────────── 10. custos e retorno ───────────────────────────── */
 const INVESTIMENTO = [
   {
@@ -1367,7 +1323,7 @@ function Financeiro() {
   );
   return (
     <section ref={ref} className="slide slide-largo">
-      <Eyebrow n="10">Custos e retorno</Eyebrow>
+      <Eyebrow n="09">Custos e retorno</Eyebrow>
       <h2 className="pitch-h2 anim max-w-6xl">
         <span className="text-primary">R$ 9.050</span> para começar, e o{" "}
         <span className="text-primary">segundo centro</span> já paga a operação.
@@ -1469,7 +1425,7 @@ function Financeiro() {
       </div>
       </div>
       <p className="caption anim mt-4">
-        Com 1 centro, cada box precisaria pagar R$ 193. Cada centro novo pede menos horas de dev. Valores antes do
+        Receita: R$ 4.000 por centro por mês (≈ R$ 133 por box). Com 1 centro, cada box precisaria pagar R$ 193. Cada centro novo pede menos horas de dev. Valores antes do
         Simples Nacional; Claude e as lojas de apps cobram em dólar.
       </p>
     </section>
@@ -1487,7 +1443,6 @@ const COMPONENTES = {
   pontos: Pontos,
   totem: Totem,
   diferencial: Diferencial,
-  modelo: Modelo,
   financeiro: Financeiro,
   proximos: Proximos,
   fim: Fim,

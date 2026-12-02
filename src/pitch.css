@@ -1016,15 +1016,6 @@ kbd {
   }
 }
 
-/* ---------- 9. modelo ---------- */
-.preco-valor {
-  font-size: clamp(44px, 4.6vw, 76px);
-  font-weight: 800;
-  line-height: 1;
-  color: var(--color-primary);
-  font-variant-numeric: tabular-nums;
-}
-
 /* ---------- 10. custos ---------- */
 /* Custos e retorno num slide só: cartões à esquerda, gráfico à direita. */
 .fin-grade {
@@ -1308,11 +1299,6 @@ kbd {
 }
 
 /* ---------- 3. personas ---------- */
-.preco-valor .preco-sufixo {
-  font-size: var(--text-xl);
-  color: var(--color-muted-foreground);
-  font-weight: 700;
-}
 .persona {
   padding: 24px 26px;
   border: 1px solid color-mix(in oklab, var(--color-border) 45%, transparent);
