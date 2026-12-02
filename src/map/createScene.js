@@ -187,6 +187,8 @@ export function createMapScene(canvas, container, { onSelect } = {}) {
   const focoAlvo = new THREE.Vector3();
   const focoCam = new THREE.Vector3();
   let focando = false;
+  let giroAuto = false;
+  let telhado = true;
 
   function setupLights() {
     scene.add(new THREE.AmbientLight(PALETTE.branco, 0.65));
@@ -457,6 +459,11 @@ export function createMapScene(canvas, container, { onSelect } = {}) {
       if (child.isMesh) {
         child.userData.stall = rec;
         rec.meshes.push({ mesh: child, opacity: child.material.opacity });
+        // Transparente desde já, mesmo com opacidade 1: ligar `transparent`
+        // só na hora do filtro não tem efeito sem recompilar o shader (o box
+        // "apagado" continuava inteiro, só o rótulo esmaecia), e recompilar
+        // centenas de materiais a cada troca de filtro trava a tela.
+        child.material.transparent = true;
         boxMeshes.push(child);
       }
     });
@@ -470,7 +477,6 @@ export function createMapScene(canvas, container, { onSelect } = {}) {
       const on = !filterSeg || s.box.seg === filterSeg;
       s.group.userData.dim = !on;
       s.meshes.forEach(({ mesh, opacity }) => {
-        mesh.material.transparent = !on || opacity < 1;
         mesh.material.opacity = on ? opacity : opacity * 0.12;
         mesh.material.depthWrite = on;
       });
@@ -587,7 +593,7 @@ export function createMapScene(canvas, container, { onSelect } = {}) {
       activeControls = controls3d;
       controls2d.enabled = false;
       controls3d.enabled = true;
-      gRoof.visible = true;
+      gRoof.visible = telhado;
       if (selected) aproximar(selected);
     }
     pin.visible = !!selected && next === "3d";
@@ -683,8 +689,17 @@ export function createMapScene(canvas, container, { onSelect } = {}) {
       const passo = Math.min(1, dt * 3.5);
       controls3d.target.lerp(focoAlvo, passo);
       perspCamera.position.lerp(focoCam, passo);
-      if (controls3d.target.distanceTo(focoAlvo) < 0.05) focando = false;
+      // Os dois precisam chegar: num voo em que o alvo quase não muda (o do
+      // pitch, que só recua a câmera), olhar só o alvo encerrava o voo no
+      // primeiro quadro.
+      if (controls3d.target.distanceTo(focoAlvo) < 0.05 && perspCamera.position.distanceTo(focoCam) < 0.05) {
+        focando = false;
+      }
     }
+
+    // Giro automático só fora de um voo: os dois mexendo na câmera ao mesmo
+    // tempo faziam o voo nunca chegar.
+    controls3d.autoRotate = giroAuto && !focando;
 
     activeControls.update();
     renderer.render(scene, activeCamera);
@@ -727,5 +742,32 @@ export function createMapScene(canvas, container, { onSelect } = {}) {
     selectStall(id == null ? null : stalls.find((s) => s.box.id === id) ?? null);
   }
 
-  return { setMode, setFilter, select: selectById, resize, dispose };
+  /** Leva a câmera da 3D até `cam`, olhando para `alvo` (arrays [x, y, z]). */
+  function voar(cam, alvo = [0, 1, 0]) {
+    focoCam.set(...cam);
+    focoAlvo.set(...alvo);
+    focando = true;
+  }
+
+  /** Giro lento em volta do alvo, para a maquete se mostrar sozinha. */
+  function setGiro(ligado, velocidade = 0.5) {
+    giroAuto = ligado;
+    controls3d.autoRotateSpeed = velocidade;
+  }
+
+  /** Põe a câmera da 3D no lugar na hora, sem voo — ponto de partida de uma abertura. */
+  function posicionar(cam, alvo = [0, 1, 0]) {
+    focando = false;
+    perspCamera.position.set(...cam);
+    controls3d.target.set(...alvo);
+    controls3d.update();
+  }
+
+  /** Telhado na 3D. Tirar deixa ver os boxes de cima sem as telhas na frente. */
+  function setTelhado(ligado) {
+    telhado = ligado;
+    if (mode === "3d") gRoof.visible = ligado;
+  }
+
+  return { setMode, setFilter, select: selectById, resize, dispose, voar, setGiro, posicionar, setTelhado };
 }

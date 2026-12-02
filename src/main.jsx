@@ -8,6 +8,7 @@ const path = window.location.pathname.replace(/\/+$/, '') || '/'
 // landing não baixa o three.js do mapa do totem.
 const loaders = {
   '/totem': () => import('./TotemApp.jsx'),
+  '/pitch': () => import('./PitchApp.jsx'),
   '/cadastro': () => import('./pages.jsx').then((m) => ({ default: m.CadastroPage })),
   '/pontos': () => import('./pages.jsx').then((m) => ({ default: m.PontosPage })),
   '/catalogo': () => import('./CatalogoPage.jsx').then((m) => ({ default: m.CatalogoPage })),
