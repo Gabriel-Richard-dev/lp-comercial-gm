@@ -102,19 +102,19 @@ const PASSOS_CHAT = [
    `tempo` é quanto o slide dura em segundos, no modo automático e na meta do
    cronômetro. Somados dão os 5 minutos do pitch. */
 const SLIDES = [
-  { id: "capa", tempo: 12, palco: { layout: "capa", giro: true, cam: CAM.capa } },
-  { id: "empresa", tempo: 25, palco: { layout: "oculto" } },
-  { id: "problema", tempo: 36, palco: { layout: "oculto" } },
-  { id: "porque", tempo: 20, palco: { layout: "oculto" } },
+  { id: "capa", tempo: 11, palco: { layout: "capa", giro: true, cam: CAM.capa } },
+  { id: "empresa", tempo: 23, palco: { layout: "oculto" } },
+  { id: "problema", tempo: 34, palco: { layout: "oculto" } },
+  { id: "porque", tempo: 19, palco: { layout: "oculto" } },
   {
     id: "persona",
-    tempo: 28,
+    tempo: 27,
     palco: { layout: "direita", filtro: "Calçados", box: 43, cam: camDeCima(43), telhado: false, atraso: 0.6 },
   },
-  { id: "solucao", tempo: 24, palco: { layout: "direita", giro: true, giroVel: 0.7, cam: CAM.lado } },
+  { id: "solucao", tempo: 22, palco: { layout: "direita", giro: true, giroVel: 0.7, cam: CAM.lado } },
   {
     id: "chat",
-    tempo: 26,
+    tempo: 25,
     passos: PASSOS_CHAT.length,
     palco: (p) =>
       [
@@ -125,12 +125,12 @@ const SLIDES = [
         { layout: "esquerda", box: 43 },
       ].map((x) => ({ ...x, telhado: false }))[p],
   },
-  { id: "pontos", tempo: 21, palco: { layout: "oculto" } },
-  { id: "totem", tempo: 14, palco: { layout: "planta", modo: "2d" } },
-  { id: "diferencial", tempo: 28, palco: { layout: "oculto" } },
-  { id: "financeiro", tempo: 39, palco: { layout: "oculto" } },
+  { id: "pontos", tempo: 20, palco: { layout: "oculto" } },
+  { id: "totem", tempo: 13, palco: { layout: "planta", modo: "2d" } },
+  { id: "diferencial", tempo: 43, palco: { layout: "oculto" } },
+  { id: "financeiro", tempo: 37, palco: { layout: "oculto" } },
   { id: "proximos", tempo: 13, palco: { layout: "oculto" } },
-  { id: "fim", tempo: 14, palco: { layout: "cheio", giro: true, giroVel: 0.35, cam: CAM.capa } },
+  { id: "fim", tempo: 13, palco: { layout: "cheio", giro: true, giroVel: 0.35, cam: CAM.capa } },
 ];
 
 const QUADROS = SLIDES.flatMap((s, i) =>
@@ -174,7 +174,7 @@ const ROTEIRO = {
   chat: "Vejam na prática. A Maria recebe a oferta do Box 12. Pergunta se tem sandália 37, e a pergunta vai pra todos os boxes de calçados ao mesmo tempo. O Box 43, do Carlos, responde primeiro e ganha a venda. Ela paga no Pix direto pro lojista, manda o comprovante, e a compra vira ponto no CPF e número no sorteio.",
   pontos: "Isso fecha um ciclo: o que a pessoa gasta no Centro volta pro Centro. A oferta chega, ela escolhe o box, a compra vira ponto e o ponto volta como desconto. Acima de um valor mínimo ainda entra na Compra Premiada, um sorteio mensal com prêmio comprado nos próprios boxes.",
   totem: "Pra quem já está no Centro, tem o totem na entrada. A planta interativa acende os boxes do segmento que a pessoa procura: modas, calçados, beleza, alimentação. Ela já roda no navegador hoje.",
-  diferencial: "E a concorrência? Instagram, WhatsApp Business e o perfil do Google servem uma loja de cada vez, e mais pra divulgar do que pra vender. Shopee e Mercado Livre vendem, mas tiram o cliente do Centro. O SIMOVE é o único que junta os 60 boxes e fecha o ciclo: oferta, busca, Pix e ponto. E o lojista não larga nada: continua no Instagram.",
+  diferencial: "E a concorrência? Instagram, WhatsApp Business e o perfil do Google servem uma loja de cada vez, e mais pra divulgar do que pra vender. Shopee e Mercado Livre vendem, mas tiram o cliente do Centro. O SIMOVE é o único que junta os 60 boxes e fecha o ciclo: oferta, busca, Pix e ponto. E o lojista não larga nada: continua no Instagram. Além disso, a gente traz uma rede de parceiros que um box sozinho não teria: entregadores que levam a compra até a casa do cliente, designers que fazem as artes das ofertas e influenciadores que divulgam o Centro com cupom próprio.",
   financeiro: "Cobramos do centro 4 mil reais por mês, uns 133 por box. Pra colocar no ar são 9.050 reais, uma vez só: protótipo e MVP com as lojas de aplicativo. Por mês, o fixo é 4.150, quase tudo marketing, e o que cresce com os clientes é a IA e as horas de dev. Com um centro só a gente fecha no vermelho, 1.800 reais por mês. Com o segundo a operação já se paga, e com cinco o resultado passa de 10 mil por mês. Valores antes do Simples Nacional.",
   proximos: "E boa parte disso já está no ar: landing, vitrine das 60 lojas, totem e consulta de pontos. Falta ligar o WhatsApp Business oficial, instalar o totem e regulamentar o sorteio.",
   fim: "Resumindo: os 60 boxes no WhatsApp que a cidade já usa, R$ 4 mil por centro e a meta de dois centros pra pagar a operação. Obrigado, e o protótipo está em simove.gabrielrichard.dev.",
@@ -1196,6 +1196,15 @@ const PORQUES = [
   ["Feito para centro comercial", "Os 60 boxes num mapa, num totem e num WhatsApp só."],
   ["Fecha o ciclo da compra", "Oferta, busca, Pix e ponto: o cliente volta para o mesmo Centro."],
   ["Não substitui nada", "O lojista continua no Instagram. O SIMOVE junta todo mundo."],
+  [
+    "Rede de parceiros",
+    "Quem o box sozinho não teria: entrega, arte e divulgação.",
+    [
+      ["bag", "Entregadores", "levam a compra até a casa"],
+      ["spark", "Designers", "fazem as artes das ofertas"],
+      ["ticket", "Influenciadores", "divulgam com cupom próprio"],
+    ],
+  ],
 ];
 
 function Diferencial() {
@@ -1246,12 +1255,26 @@ function Diferencial() {
           </p>
         </div>
         <ol className="space-y-3">
-          {PORQUES.map(([t, d], i) => (
-            <li key={t} className="proximo anim-x">
+          {PORQUES.map(([t, d, parceiros], i) => (
+            <li key={t} className={`proximo anim-x ${parceiros ? "proximo-parceiros" : ""}`}>
               <span className="proximo-n">{i + 1}</span>
-              <div>
+              <div className="min-w-0">
                 <p className="text-xl font-extrabold leading-tight">{t}</p>
                 <p className="mt-1 text-muted-foreground">{d}</p>
+                {parceiros && (
+                  <ul className="parceiros">
+                    {parceiros.map(([icone, nome, faz]) => (
+                      <li key={nome}>
+                        <span className="parceiro-icone">
+                          <Icon name={icone} className="h-4 w-4" />
+                        </span>
+                        <span>
+                          <b>{nome}</b> {faz}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </li>
           ))}

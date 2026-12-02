@@ -1449,3 +1449,32 @@ kbd {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- diferencial: rede de parceiros ---------- */
+.pos-grade .proximo {
+  padding: 12px 18px;
+}
+.proximo-parceiros {
+  border-color: var(--color-primary);
+}
+.parceiros {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.parceiros li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.parceiro-icone {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--color-secondary);
+  color: var(--color-secondary-foreground);
+}
