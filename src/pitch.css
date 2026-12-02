@@ -657,13 +657,16 @@ kbd {
 }
 
 /* ---------- 6. totem ---------- */
+/* Coluna: o texto em cima e a foto (vertical) ocupando todo o resto da altura. */
 .totem-cartao {
   position: absolute;
   left: 4vw;
   top: 4vh;
   bottom: var(--barra);
   width: 31vw;
-  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   padding: 32px;
 }
 .totem-seg {
@@ -681,11 +684,13 @@ kbd {
   color: var(--color-muted-foreground);
 }
 .totem-foto {
+  flex: 1;
+  min-height: 0;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  margin-top: 24px;
+  object-fit: contain;
+  margin-top: 20px;
   border-radius: var(--radius-lg);
+  background: var(--color-muted);
 }
 
 /* ---------- 8. próximos ---------- */
@@ -1458,10 +1463,12 @@ kbd {
   border-color: var(--color-primary);
 }
 .parceiros {
-  display: grid;
-  gap: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   margin-top: 10px;
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 700;
 }
 .parceiros li {
   display: flex;
@@ -1477,4 +1484,95 @@ kbd {
   border-radius: 999px;
   background: var(--color-secondary);
   color: var(--color-secondary-foreground);
+}
+
+/* ---------- a empresa: a sigla se abre em palavras ---------- */
+.sigla {
+  position: relative;
+  padding-bottom: 14px;
+  font-size: clamp(30px, 2.9vw, 50px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.sigla-grupo {
+  display: inline-block;
+  white-space: nowrap;
+  margin-right: 0.26em;
+}
+.sigla-letra {
+  display: inline-block;
+  color: var(--color-primary);
+  transform-origin: 50% 80%;
+}
+/* inline-block com overflow escondido: o GSAP fecha a largura até 0 e abre de volta. */
+.sigla-resto {
+  display: inline-block;
+  max-width: 14em;
+  overflow: hidden;
+  vertical-align: bottom;
+  white-space: pre;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.sigla-traco {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 120px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--color-primary);
+  transform-origin: left;
+}
+
+/* ---------- azul e verde da marca, intercalados por slide ----------
+   O slide verde troca o "primary" pelo verde do OVE do logo: eyebrow,
+   destaques do título, números e detalhes mudam juntos. */
+.slide-camada[data-cor="verde"] {
+  --color-primary: var(--color-success);
+  --color-primary-foreground: var(--color-success-foreground);
+  --color-secondary: oklch(0.94 0.035 178);
+  --color-secondary-foreground: oklch(0.34 0.07 178);
+}
+[data-tema="escuro"] .slide-camada[data-cor="verde"] {
+  --color-secondary: oklch(0.32 0.04 178);
+  --color-secondary-foreground: oklch(0.95 0.02 178);
+}
+.sigla-letra.sigla-verde {
+  color: var(--color-success);
+}
+
+/* ---------- QR code da landing ---------- */
+.qr-bloco {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.qr {
+  flex: none;
+  width: 132px;
+  height: 132px;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: #fff;
+  image-rendering: pixelated;
+}
+.qr-bloco p {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+  text-align: left;
+}
+.qr-bloco b {
+  font-size: var(--text-lg);
+}
+.fim-cartao .qr {
+  width: 150px;
+  height: 150px;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-border) 45%, transparent);
+}
+.fim-cartao .qr-bloco b {
+  color: var(--color-primary);
 }
